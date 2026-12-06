@@ -1,0 +1,22 @@
+{
+  "language": "korean",
+  "extraKnownMarketplaces": {
+    "knowledge-work-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/knowledge-work-plugins"
+      }
+    },
+    "ai-design-skills": {
+      "source": {
+        "source": "github",
+        "repo": "Owl-Listener/ai-design-skills"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "data@knowledge-work-plugins": true,
+    "model-interaction-design@ai-design-skills": true,
+    "prompt-architecture@ai-design-skills": true
+  }
+}
