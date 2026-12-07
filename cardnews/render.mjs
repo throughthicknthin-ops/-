@@ -1,0 +1,91 @@
+// 카드뉴스 렌더러: posts.json → output/<id>/<lang>/slide_N.png + caption.txt
+// 사용법: node render.mjs [posts.json]
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright'); // 사전 설치된 전역 playwright 사용
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const ROOT = path.dirname(new URL(import.meta.url).pathname);
+const postsFile = path.resolve(process.argv[2] || path.join(ROOT, 'posts.json'));
+const cfg = JSON.parse(fs.readFileSync(postsFile, 'utf8'));
+const W = 1080, H = 1350; // 인스타 4:5 세로형
+
+const FONT = {
+  ko: { title: "'Black Han Sans'", body: "'Noto Sans KR'" },
+  ja: { title: "'Dela Gothic One'", body: "'Noto Sans JP'" },
+};
+const fontCss = ['black-han-sans', 'dela-gothic-one', 'noto-sans-kr/400.css', 'noto-sans-kr/700.css', 'noto-sans-jp/400.css', 'noto-sans-jp/700.css']
+  .map(p => pathToFileURL(path.join(ROOT, 'node_modules/@fontsource', p.endsWith('.css') ? p : p + '/index.css')).href)
+  .map(h => `<link rel="stylesheet" href="${h}">`).join('');
+
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const fileUrl = p => pathToFileURL(path.resolve(ROOT, p)).href;
+const brand = lang => cfg.accounts?.[lang] || {};
+
+function logoHtml(lang) {
+  const b = brand(lang);
+  if (b.logo && fs.existsSync(path.resolve(ROOT, b.logo))) return `<img class="logo" src="${fileUrl(b.logo)}">`;
+  return `<div class="handle">${esc(b.handle || '')}</div>`;
+}
+
+const baseCss = (lang) => `
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{width:${W}px;height:${H}px;background:#0b0b0b;color:#fff;overflow:hidden;font-family:${FONT[lang].body},sans-serif}
+  .logo{position:absolute;top:44px;left:48px;height:72px}
+  .handle{position:absolute;top:48px;left:52px;font-weight:700;font-size:30px;opacity:.9;letter-spacing:.5px}
+  .tag{display:inline-block;background:#e11d2a;color:#fff;font-family:${FONT[lang].title};font-size:40px;padding:6px 22px;margin-bottom:26px}
+  .accent{color:#ffd400}
+`;
+
+function coverHtml(post, lang) {
+  const c = post[lang];
+  return `<!doctype html><html><head><meta charset="utf-8">${fontCss}<style>${baseCss(lang)}
+    .bg{position:absolute;inset:0 0 auto 0;height:${H * 0.66}px;background:url('${fileUrl(post.image)}') center/cover;filter:saturate(.9)}
+    .fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 42%,#0b0b0b 66%)}
+    .text{position:absolute;left:64px;right:64px;bottom:120px;text-align:center}
+    h1{font-family:${FONT[lang].title};font-weight:400;font-size:${c.titleSize || (lang === 'ja' ? 74 : 92)}px;line-height:1.2;word-break:keep-all;text-shadow:0 4px 18px rgba(0,0,0,.6)}
+    .swipe{position:absolute;bottom:46px;right:56px;font-size:28px;opacity:.7}
+  </style></head><body>
+    <div class="bg"></div><div class="fade"></div>${logoHtml(lang)}
+    <div class="text">${c.tag ? `<div class="tag">${esc(c.tag)}</div>` : ''}<h1>${c.title}</h1></div>
+    <div class="swipe">${lang === 'ja' ? 'スワイプ →' : '넘겨보기 →'}</div>
+  </body></html>`;
+}
+
+function bodyHtml(post, lang, text, idx, total) {
+  return `<!doctype html><html><head><meta charset="utf-8">${fontCss}<style>${baseCss(lang)}
+    .thumb{position:absolute;inset:0;background:url('${fileUrl(post.image)}') center/cover;filter:blur(28px) brightness(.28)}
+    .box{position:absolute;left:84px;right:84px;top:50%;transform:translateY(-50%)}
+    p{font-size:${lang === 'ja' ? 46 : 50}px;line-height:1.65;font-weight:700;word-break:keep-all;white-space:pre-line}
+    .page{position:absolute;bottom:46px;right:56px;font-size:28px;opacity:.6}
+  </style></head><body>
+    <div class="thumb"></div>${logoHtml(lang)}
+    <div class="box"><p>${text}</p></div>
+    <div class="page">${idx}/${total}</div>
+  </body></html>`;
+}
+
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
+const langs = cfg.languages || ['ko', 'ja'];
+for (const post of cfg.posts) {
+  for (const lang of langs) {
+    if (!post[lang]) continue;
+    const dir = path.join(ROOT, 'output', post.id, lang);
+    fs.mkdirSync(dir, { recursive: true });
+    const slides = [coverHtml(post, lang), ...post[lang].slides.map((t, i, a) => bodyHtml(post, lang, t, i + 2, a.length + 1))];
+    for (let i = 0; i < slides.length; i++) {
+      const tmp = path.join(dir, `_slide.html`);
+      fs.writeFileSync(tmp, slides[i]);
+      await page.goto(pathToFileURL(tmp).href);
+      await page.evaluate(() => document.fonts.ready);
+      await page.screenshot({ path: path.join(dir, `slide_${i + 1}.png`) });
+      fs.unlinkSync(tmp);
+    }
+    const c = post[lang];
+    fs.writeFileSync(path.join(dir, 'caption.txt'), `${c.caption}\n\n${(c.hashtags || []).join(' ')}\n`);
+    console.log(`✔ ${post.id}/${lang}: ${slides.length}장`);
+  }
+}
+await browser.close();
