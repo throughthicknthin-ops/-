@@ -1,14 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080">
-  <rect width="1080" height="1080" fill="#ffd400"/>
-  <ellipse cx="540" cy="905" rx="220" ry="30" fill="#000" opacity=".12"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="150 140 780 780">
+  <rect x="-500" y="-500" width="2080" height="2080" fill="#0b0b0b"/>
   <!-- 발 -->
   <ellipse cx="470" cy="880" rx="62" ry="30" fill="#ff9a3c" stroke="#d9741a" stroke-width="10"/>
   <ellipse cx="610" cy="880" rx="62" ry="30" fill="#ff9a3c" stroke="#d9741a" stroke-width="10"/>
   <!-- 날개 -->
-  <ellipse cx="335" cy="640" rx="50" ry="120" transform="rotate(20 335 640)" fill="#3d4b6b" stroke="#232c42" stroke-width="12"/>
-  <ellipse cx="760" cy="560" rx="50" ry="120" transform="rotate(-40 760 560)" fill="#3d4b6b" stroke="#232c42" stroke-width="12"/>
+  <ellipse cx="335" cy="640" rx="50" ry="120" transform="rotate(20 335 640)" fill="#56698f" stroke="#232c42" stroke-width="12"/>
+  <ellipse cx="760" cy="560" rx="50" ry="120" transform="rotate(-40 760 560)" fill="#56698f" stroke="#232c42" stroke-width="12"/>
   <!-- 몸 (물방울형) -->
-  <path d="M540 230 C 720 230 790 450 790 620 C 790 790 680 870 540 870 C 400 870 290 790 290 620 C 290 450 360 230 540 230 Z" fill="#3d4b6b" stroke="#232c42" stroke-width="14"/>
+  <path d="M540 230 C 720 230 790 450 790 620 C 790 790 680 870 540 870 C 400 870 290 790 290 620 C 290 450 360 230 540 230 Z" fill="#56698f" stroke="#8fa3c8" stroke-width="14"/>
   <!-- 배와 얼굴 흰 부분 -->
   <path d="M540 380 C 600 330 690 360 690 450 C 720 520 720 640 700 720 C 670 820 410 820 380 720 C 360 640 360 520 390 450 C 390 360 480 330 540 380 Z" fill="#fffaf2"/>
   <!-- 눈 -->
