@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="200 245 690 690">
+  <rect x="-500" y="-500" width="2080" height="2080" fill="#0b0b0b"/>
+  <!-- 꼬리 -->
+  <path d="M700 820 C 820 840 880 780 870 720 C 840 760 780 780 700 770 Z" fill="#8a5a3c" stroke="#5e3b26" stroke-width="12" stroke-linejoin="round"/>
+  <!-- 몸 -->
+  <path d="M370 560 C 360 700 380 880 540 885 C 700 880 720 700 710 560 Z" fill="#9b6646" stroke="#5e3b26" stroke-width="14" stroke-linejoin="round"/>
+  <ellipse cx="540" cy="740" rx="120" ry="130" fill="#e9c9a8"/>
+  <!-- 발 -->
+  <ellipse cx="470" cy="880" rx="55" ry="28" fill="#5e3b26"/>
+  <ellipse cx="610" cy="880" rx="55" ry="28" fill="#5e3b26"/>
+  <!-- 귀 -->
+  <circle cx="370" cy="330" r="40" fill="#9b6646" stroke="#5e3b26" stroke-width="12"/>
+  <circle cx="710" cy="330" r="40" fill="#9b6646" stroke="#5e3b26" stroke-width="12"/>
+  <!-- 머리 -->
+  <ellipse cx="540" cy="450" rx="215" ry="185" fill="#9b6646" stroke="#5e3b26" stroke-width="14"/>
+  <!-- 얼굴 밝은 부분 -->
+  <path d="M390 500 C 400 420 470 410 540 450 C 610 410 680 420 690 500 C 690 590 610 625 540 625 C 470 625 390 590 390 500 Z" fill="#e9c9a8"/>
+  <!-- 눈 -->
+  <ellipse cx="460" cy="440" rx="24" ry="30" fill="#2b1b1f"/><circle cx="468" cy="430" r="9" fill="#fff"/>
+  <ellipse cx="620" cy="440" rx="24" ry="30" fill="#2b1b1f"/><circle cx="628" cy="430" r="9" fill="#fff"/>
+  <!-- 코, 입 -->
+  <ellipse cx="540" cy="500" rx="34" ry="22" fill="#3a2418"/>
+  <path d="M540 520 L540 545 M540 545 Q 515 570 495 550 M540 545 Q 565 570 585 550" fill="none" stroke="#3a2418" stroke-width="10" stroke-linecap="round"/>
+  <!-- 볼, 수염 점 -->
+  <ellipse cx="430" cy="530" rx="34" ry="20" fill="#ff8fa8" opacity=".6"/>
+  <ellipse cx="650" cy="530" rx="34" ry="20" fill="#ff8fa8" opacity=".6"/>
+  <g fill="#5e3b26"><circle cx="490" cy="520" r="5"/><circle cx="478" cy="535" r="5"/><circle cx="590" cy="520" r="5"/><circle cx="602" cy="535" r="5"/></g>
+  <!-- 조개 든 두 손 -->
+  <path d="M480 690 C 480 640 600 640 600 690 C 600 720 480 720 480 690 Z" fill="#fff4e6" stroke="#c9a27c" stroke-width="10"/>
+  <path d="M510 668 L510 712 M540 662 L540 716 M570 668 L570 712" stroke="#c9a27c" stroke-width="7"/>
+  <ellipse cx="465" cy="700" rx="34" ry="28" fill="#9b6646" stroke="#5e3b26" stroke-width="12"/>
+  <ellipse cx="615" cy="700" rx="34" ry="28" fill="#9b6646" stroke="#5e3b26" stroke-width="12"/>
+</svg>
