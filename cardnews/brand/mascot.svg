@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080">
+  <rect width="1080" height="1080" fill="#ffd400"/>
+  <!-- 그림자 -->
+  <ellipse cx="540" cy="830" rx="230" ry="30" fill="#000" opacity=".12"/>
+  <!-- 발 -->
+  <ellipse cx="465" cy="790" rx="58" ry="40" fill="#f27a98" stroke="#e8628a" stroke-width="12"/>
+  <ellipse cx="615" cy="790" rx="58" ry="40" fill="#f27a98" stroke="#e8628a" stroke-width="12"/>
+  <!-- 팔 (몸통 뒤) -->
+  <g fill="#ffa8bf" stroke="#e8628a" stroke-width="14">
+    <ellipse cx="275" cy="640" rx="40" ry="62" transform="rotate(35 275 640)"/>
+    <ellipse cx="830" cy="520" rx="40" ry="62" transform="rotate(-35 830 520)"/>
+  </g>
+  <!-- 뇌 몸통: 둥근 덩어리들 -->
+  <g fill="#ffa8bf" stroke="#e8628a" stroke-width="16" stroke-linejoin="round">
+    <path d="M300 560
+             C 230 540 215 440 285 405
+             C 260 320 345 255 420 290
+             C 445 215 560 205 590 275
+             C 650 215 760 250 755 335
+             C 840 345 870 450 805 500
+             C 860 560 820 660 745 660
+             C 735 760 620 800 560 750
+             C 500 800 380 780 370 700
+             C 290 710 250 620 300 560 Z"/>
+  </g>
+  <!-- 뇌 주름 -->
+  <g fill="none" stroke="#e8628a" stroke-width="13" stroke-linecap="round">
+    <path d="M540 290 C 520 330 560 360 535 400"/>
+    <path d="M360 420 C 400 410 420 440 455 430"/>
+    <path d="M650 330 C 640 370 690 380 680 410"/>
+    <path d="M735 420 C 705 430 705 460 730 475"/>
+  </g>
+  <!-- 볼터치 -->
+  <ellipse cx="400" cy="610" rx="44" ry="28" fill="#ff6f91" opacity=".55"/>
+  <ellipse cx="690" cy="610" rx="44" ry="28" fill="#ff6f91" opacity=".55"/>
+  <!-- 눈 -->
+  <ellipse cx="460" cy="545" rx="34" ry="44" fill="#2b1b1f"/>
+  <ellipse cx="630" cy="545" rx="34" ry="44" fill="#2b1b1f"/>
+  <circle cx="472" cy="528" r="13" fill="#fff"/>
+  <circle cx="642" cy="528" r="13" fill="#fff"/>
+  <circle cx="452" cy="565" r="6" fill="#fff"/>
+  <circle cx="622" cy="565" r="6" fill="#fff"/>
+  <!-- 입 -->
+  <path d="M515 610 Q 545 645 575 610" fill="none" stroke="#2b1b1f" stroke-width="13" stroke-linecap="round"/>
+  <!-- 반짝이 (아이디어) -->
+  <g fill="#fff">
+    <path d="M880 330 l14 38 38 14 -38 14 -14 38 -14 -38 -38 -14 38 -14z"/>
+    <path d="M220 300 l9 24 24 9 -24 9 -9 24 -9 -24 -24 -9 24 -9z"/>
+  </g>
+</svg>

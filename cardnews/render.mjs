@@ -25,14 +25,15 @@ const brand = lang => cfg.accounts?.[lang] || {};
 
 function logoHtml(lang) {
   const b = brand(lang);
-  if (b.logo && fs.existsSync(path.resolve(ROOT, b.logo))) return `<img class="logo" src="${fileUrl(b.logo)}">`;
+  if (b.logo && fs.existsSync(path.resolve(ROOT, b.logo))) return `<img class="logo" src="${fileUrl(b.logo)}"><div class="handle withlogo">${esc(b.handle || '')}</div>`;
   return `<div class="handle">${esc(b.handle || '')}</div>`;
 }
 
 const baseCss = (lang) => `
   *{margin:0;padding:0;box-sizing:border-box}
   body{width:${W}px;height:${H}px;background:#0b0b0b;color:#fff;overflow:hidden;font-family:${FONT[lang].body},sans-serif}
-  .logo{position:absolute;top:44px;left:48px;height:72px}
+  .logo{position:absolute;top:44px;left:48px;height:72px;border-radius:50%}
+  .handle.withlogo{left:136px;top:62px}
   .handle{position:absolute;top:48px;left:52px;font-weight:700;font-size:30px;opacity:.9;letter-spacing:.5px}
   .tag{display:inline-block;background:#e11d2a;color:#fff;font-family:${FONT[lang].title};font-size:40px;padding:6px 22px;margin-bottom:26px}
   .accent{color:#ffd400}

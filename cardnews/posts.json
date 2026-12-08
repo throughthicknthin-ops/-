@@ -5,12 +5,12 @@
   ],
   "accounts": {
     "ko": {
-      "handle": "@my_kr_account",
-      "logo": "input/logo_ko.png"
+      "handle": "@1min.simri",
+      "logo": "brand/profile_mascot.png"
     },
     "ja": {
-      "handle": "@my_jp_account",
-      "logo": "input/logo_ja.png"
+      "handle": "@1pun.shinri",
+      "logo": "brand/profile_mascot.png"
     }
   },
   "posts": [
