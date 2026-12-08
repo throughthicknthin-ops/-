@@ -32,7 +32,7 @@ function logoHtml(lang) {
 const baseCss = (lang) => `
   *{margin:0;padding:0;box-sizing:border-box}
   body{width:${W}px;height:${H}px;background:#0b0b0b;color:#fff;overflow:hidden;font-family:${FONT[lang].body},sans-serif}
-  .logo{position:absolute;top:44px;left:48px;height:72px;border-radius:50%}
+  .logo{position:absolute;top:44px;left:48px;height:72px;border-radius:50%;border:3px solid #555}
   .handle.withlogo{left:136px;top:62px}
   .handle{position:absolute;top:48px;left:52px;font-weight:700;font-size:30px;opacity:.9;letter-spacing:.5px}
   .tag{display:inline-block;background:#e11d2a;color:#fff;font-family:${FONT[lang].title};font-size:40px;padding:6px 22px;margin-bottom:26px}
@@ -54,15 +54,33 @@ function coverHtml(post, lang) {
   </body></html>`;
 }
 
-function bodyHtml(post, lang, text, idx, total) {
+// 슬라이드 항목: 문자열, 또는 { text, react, bubble } (react = brand/stickers/<이름>.png 수달 리액션)
+function stickerPath(name) {
+  const p = name && path.resolve(ROOT, 'brand/stickers', name + '.png');
+  if (p && fs.existsSync(p)) return p;
+  const d = cfg.stickerFallback && path.resolve(ROOT, cfg.stickerFallback);
+  return d && fs.existsSync(d) ? d : null;
+}
+
+function bodyHtml(post, lang, item, idx, total) {
+  const it = typeof item === 'string' ? { text: item } : item;
+  const st = it.react ? stickerPath(it.react) : null;
+  const bg = st || !post.image ? '' : `<div class="thumb"></div>`;
+  const sticker = st ? `<img class="sticker" src="${pathToFileURL(st).href}">` +
+    (it.bubble ? `<div class="bubble">${esc(it.bubble)}</div>` : '') : '';
   return `<!doctype html><html><head><meta charset="utf-8">${fontCss}<style>${baseCss(lang)}
-    .thumb{position:absolute;inset:0;background:url('${fileUrl(post.image)}') center/cover;filter:blur(28px) brightness(.28)}
-    .box{position:absolute;left:84px;right:84px;top:50%;transform:translateY(-50%)}
+    .thumb{position:absolute;inset:0;background:url('${post.image ? fileUrl(post.image) : ''}') center/cover;filter:blur(28px) brightness(.28)}
+    .box{position:absolute;left:84px;right:84px;${st ? 'top:190px' : 'top:50%;transform:translateY(-50%)'}}
     p{font-size:${lang === 'ja' ? 46 : 50}px;line-height:1.65;font-weight:700;word-break:keep-all;white-space:pre-line}
+    .sticker{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);width:600px;height:600px;object-fit:contain;
+      -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 60%,transparent 72%)}
+    .bubble{position:absolute;right:90px;bottom:560px;background:#fff;color:#111;font-family:${FONT[lang].title};font-size:56px;
+      padding:18px 34px;border-radius:60px;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+    .bubble:after{content:'';position:absolute;left:46px;bottom:-26px;border:16px solid transparent;border-top:22px solid #fff;border-right:0}
     .page{position:absolute;bottom:46px;right:56px;font-size:28px;opacity:.6}
   </style></head><body>
-    <div class="thumb"></div>${logoHtml(lang)}
-    <div class="box"><p>${text}</p></div>
+    ${bg}${logoHtml(lang)}
+    <div class="box"><p>${it.text}</p></div>${sticker}
     <div class="page">${idx}/${total}</div>
   </body></html>`;
 }
