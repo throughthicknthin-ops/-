@@ -41,6 +41,7 @@ const baseCss = (lang) => `
 
 function coverHtml(post, lang) {
   const c = post[lang];
+  if (!post.image) return typoCoverHtml(post, lang);
   return `<!doctype html><html><head><meta charset="utf-8">${fontCss}<style>${baseCss(lang)}
     .bg{position:absolute;inset:0 0 auto 0;height:${H * 0.66}px;background:url('${fileUrl(post.image)}') center/cover;filter:saturate(.9)}
     .fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 42%,#0b0b0b 66%)}
@@ -54,6 +55,40 @@ function coverHtml(post, lang) {
   </body></html>`;
 }
 
+
+function typoCoverHtml(post, lang) {
+  const c = post[lang];
+  return `<!doctype html><html><head><meta charset="utf-8">${fontCss}<style>${baseCss(lang)}
+    .wrap{position:absolute;left:80px;right:80px;top:50%;transform:translateY(-50%)}
+    .kicker{font-size:40px;font-weight:700;opacity:.75;margin-bottom:34px}
+    h1{font-family:${FONT[lang].title};font-weight:400;font-size:${c.titleSize || (lang === 'ja' ? 96 : 112)}px;line-height:1.18;word-break:keep-all}
+    .sub{margin-top:44px;font-size:44px;font-weight:700;color:#bbb}
+    .emoji{font-size:150px;margin-bottom:30px}
+    .swipe{position:absolute;bottom:46px;right:56px;font-size:28px;opacity:.7}
+  </style></head><body>${logoHtml(lang)}
+    <div class="wrap">${c.emoji ? `<div class="emoji">${c.emoji}</div>` : ''}${c.kicker ? `<div class="kicker">${c.kicker}</div>` : ''}
+      <h1>${c.title}</h1>${c.sub ? `<div class="sub">${c.sub}</div>` : ''}</div>
+    <div class="swipe">${lang === 'ja' ? 'スワイプ →' : '넘겨보기 →'}</div>
+  </body></html>`;
+}
+
+// 리스트형 본문: { num, head, text, cite }
+function listHtml(post, lang, it, idx, total) {
+  return `<!doctype html><html><head><meta charset="utf-8">${fontCss}<style>${baseCss(lang)}
+    .wrap{position:absolute;left:84px;right:84px;top:230px}
+    .num{font-family:${FONT[lang].title};font-size:200px;line-height:1;color:#ffd400}
+    h2{font-family:${FONT[lang].title};font-weight:400;font-size:${lang === 'ja' ? 70 : 88}px;line-height:1.25;margin:24px 0 18px;word-break:keep-all}
+    .tag{display:inline-block;background:#e11d2a;color:#fff;border-radius:40px;padding:8px 26px;font-family:${FONT[lang].body};font-size:36px;font-weight:700;margin-bottom:40px}
+    p{font-size:${lang === 'ja' ? 44 : 48}px;line-height:1.7;font-weight:400;color:#e8e8e8;word-break:keep-all;white-space:pre-line}
+    p b{color:#fff;font-weight:700}
+    .cite{position:absolute;left:84px;bottom:50px;font-size:26px;color:#777}
+    .page{position:absolute;bottom:46px;right:56px;font-size:28px;opacity:.6}
+  </style></head><body>${logoHtml(lang)}
+    <div class="wrap">${it.num ? `<div class="num">${it.num}</div>` : ''}<h2>${it.head}</h2>${it.tag ? `<div class="tag">${it.tag}</div>` : ''}<p>${it.text}</p></div>
+    ${it.cite ? `<div class="cite">${esc(it.cite)}</div>` : ''}<div class="page">${idx}/${total}</div>
+  </body></html>`;
+}
+
 // 슬라이드 항목: 문자열, 또는 { text, react, bubble } (react = brand/stickers/<이름>.png 수달 리액션)
 function stickerPath(name) {
   const p = name && path.resolve(ROOT, 'brand/stickers', name + '.png');
@@ -64,6 +99,7 @@ function stickerPath(name) {
 
 function bodyHtml(post, lang, item, idx, total) {
   const it = typeof item === 'string' ? { text: item } : item;
+  if (it.head) return listHtml(post, lang, it, idx, total);
   const st = it.react ? stickerPath(it.react) : null;
   const bg = st || !post.image ? '' : `<div class="thumb"></div>`;
   const sticker = st ? `<img class="sticker" src="${pathToFileURL(st).href}">` +
